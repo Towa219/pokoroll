@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>編集画面を見る - みんなの曲</title>
+    <meta name="theme-color" content="#ffd53d" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="../icon-192.png" />
+    <link rel="apple-touch-icon" href="../icon-180.png" />
+    <style>
+      html:not(.ready) body {
+        visibility: hidden;
+      }
+    </style>
+    <script type="module" crossorigin src="../assets/look-CmT4Y6-c.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="../assets/minna-api-DWyISbmA.js">
+    <link rel="modulepreload" crossorigin href="../assets/history-dxbAZReh.js">
+    <link rel="stylesheet" crossorigin href="../assets/minna-api-o8DAA20K.css">
+    <link rel="stylesheet" crossorigin href="../assets/history-CqdKp017.css">
+    <link rel="stylesheet" crossorigin href="../assets/look-BNAppd5r.css">
+  </head>
+  <body class="look">
+    <header>
+      <button id="play" disabled>鳴らす</button>
+      <div id="who"><strong id="title"></strong><small id="name"></small></div>
+      <a class="button" id="back" href="./">曲のページへ</a>
+    </header>
+    <p id="about" role="status">曲を読んでいます</p>
+    <main hidden>
+      <aside id="tracks"></aside>
+      <div id="tools">
+        <button id="octave-up">高い音へ</button
+        ><button id="octave-down">低い音へ</button>
+      </div>
+      <div id="editor">
+        <div id="overview" aria-label="曲全体" hidden>
+          <canvas></canvas><i></i>
+        </div>
+        <section id="roll">
+          <div id="sheet">
+            <div id="corner">小節</div>
+            <div id="numbers"><div id="ruler"></div></div>
+            <div id="keys"></div>
+            <div
+              id="lanes"
+              tabindex="0"
+              role="application"
+              aria-label="ピアノロール"
+            >
+              <div id="lights"></div>
+              <div id="notes"></div>
+              <div id="cursor"></div>
+              <div id="head" hidden></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
