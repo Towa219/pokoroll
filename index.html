@@ -67,11 +67,13 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-C3hD4I0j.js"></script>
+    <script type="module" crossorigin src="./assets/index-B2c2ch50.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BHH6PBOb.css">
+    <link rel="modulepreload" crossorigin href="./assets/minna-api-F-SscnvK.js">
+    <link rel="stylesheet" crossorigin href="./assets/minna-api-o8DAA20K.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CSwyJgHx.css">
   </head>
-  <body data-build="1.2.2 2027/01/01 16:14">
+  <body data-build="1.3.0 2027/01/01 18:14">
     <header>
       <h1>ポコロール</h1>
       <strong id="title"></strong> <button id="play">鳴らす</button>
@@ -396,6 +398,12 @@
           <button id="midi-save">MIDI を保存</button>
           <small>ほかの作曲ソフトで続きを作れます</small>
         </div>
+        <div id="minna-box" hidden>
+          <b>みんなの曲</b><button id="post-open">投稿する</button
+          ><a class="button" id="minna-listen" target="_blank" rel="noopener"
+            >みんなの曲を聞く</a
+          >
+        </div>
         <div id="count-setting">
           <label
             ><input
@@ -434,6 +442,76 @@
             id="voice-with"
           ></span
         ></small>
+      </div>
+    </dialog>
+    <dialog id="post-panel" aria-label="みんなの曲に投稿">
+      <div>
+        <div class="panel-top">
+          <b>みんなの曲に投稿</b><button id="post-close">閉じる</button>
+        </div>
+        <div id="post-form">
+          <label class="field" id="post-who"
+            >ユーザーネーム(12字まで)<input
+              id="post-name"
+              type="text"
+              autocomplete="off"
+          /></label>
+          <p id="post-me" hidden></p>
+          <label class="field"
+            >曲名(20字まで)<input
+              id="post-title"
+              type="text"
+              autocomplete="off"
+          /></label>
+          <small>消音した楽器の音と歌詞は、投稿に入りません。</small>
+          <b>投稿の注意事項と同意書</b>
+          <div
+            id="post-agreement"
+            tabindex="0"
+            role="region"
+            aria-label="投稿の注意事項と同意書"
+          ></div>
+          <label class="check"
+            ><input type="checkbox" id="post-agree" /><span
+              >注意事項と同意書を読んで、同意します</span
+            ></label
+          >
+          <label class="check"
+            ><input type="checkbox" id="post-own" /><span
+              >自分で作った曲です。ほかの人の曲や歌詞は入っていません</span
+            ></label
+          >
+          <div class="actions">
+            <button id="post-send" disabled>投稿する</button
+            ><button id="post-stop">やめる</button>
+          </div>
+          <p id="post-said" role="status"></p>
+          <small
+            ><a id="post-rules" target="_blank" rel="noopener"
+              >決まりと、預かる物</a
+            ></small
+          >
+        </div>
+        <div id="post-done" hidden>
+          <p role="status">投稿しました！みんなが聞けるようになりました。</p>
+          <div id="post-key-box">
+            <b>引き継ぎの合言葉</b><output id="post-key"></output
+            ><small
+              >スマホやパソコンを替えた時に要ります。写真やメモに残してください。人には見せないでください。</small
+            >
+            <p id="post-kept">
+              このブラウザーでは名前を覚えられません。合言葉を必ず控えてください。
+            </p>
+            <div class="actions">
+              <button id="post-copy">合言葉をコピー</button>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="button" id="post-seen" target="_blank" rel="noopener"
+              >投稿した曲を見る</a
+            >
+          </div>
+        </div>
       </div>
     </dialog>
     <dialog id="shelf-panel" aria-label="曲の一覧">
@@ -495,6 +573,8 @@
       <button id="guide-open">使い方</button
       ><a id="manual-open" class="button" target="_blank" rel="noopener"
         >説明書</a
+      ><a id="minna-open" class="button" target="_blank" rel="noopener" hidden
+        >みんなの曲</a
       >
       <span>
         クリックで置く・消す ／ ドラッグで移動 ／ 右端で長さ調整 ／
