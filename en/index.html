@@ -67,13 +67,13 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="../assets/index-B2c2ch50.js"></script>
+    <script type="module" crossorigin src="../assets/index-CRsPZamN.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="../assets/minna-api-F-SscnvK.js">
+    <link rel="modulepreload" crossorigin href="../assets/minna-api-DFpUvwU3.js">
     <link rel="stylesheet" crossorigin href="../assets/minna-api-o8DAA20K.css">
-    <link rel="stylesheet" crossorigin href="../assets/index-CSwyJgHx.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-CqdKp017.css">
   </head>
-  <body data-build="1.3.0 2027/01/01 18:14">
+  <body data-build="1.3.1 2027/01/01 22:01">
     <header>
       <h1>ポコロール</h1>
       <strong id="title"></strong> <button id="play">鳴らす</button>
@@ -95,7 +95,8 @@
         <button id="new" aria-haspopup="dialog">新しい曲</button
         ><button id="demo">見本の曲</button>
       </div>
-      <button id="files" aria-haspopup="dialog">保存</button>
+      <button id="files" aria-haspopup="dialog">ファイル</button>
+      <button id="post-open" aria-haspopup="dialog" hidden>投稿</button>
       <button id="settings" aria-haspopup="dialog">設定</button>
       <button
         id="voice-open"
@@ -356,6 +357,18 @@
         <section id="settings-chords"><h3>コードと伴奏</h3></section>
         <section id="settings-edit"><h3>編集</h3></section>
         <section id="settings-view"><h3>見え方</h3></section>
+        <div id="count-setting">
+          <label
+            ><input
+              id="count-use"
+              type="checkbox"
+              checked
+            />使われ方を数える</label
+          >
+          <small
+            >どのくらい使われているかを知るため、開いた回数・使った機能・使った時間の合計だけを数えます。曲や名前は送りません。</small
+          >
+        </div>
         <small class="about"></small>
       </div>
     </dialog>
@@ -369,10 +382,10 @@
         <button id="start-blank6">まっさらから始める(8分の6拍子)</button>
       </div>
     </dialog>
-    <dialog id="file-panel" aria-label="曲の保存">
+    <dialog id="file-panel" aria-label="ファイル">
       <div>
         <div class="panel-top">
-          <b>曲の保存</b><button id="file-close" autofocus>閉じる</button>
+          <b>ファイル</b><button id="file-close" autofocus>閉じる</button>
         </div>
         <label>曲名<input id="title-input" type="text" /></label>
         <button id="save-file">ファイルに保存</button>
@@ -397,24 +410,6 @@
         <div class="midi-export">
           <button id="midi-save">MIDI を保存</button>
           <small>ほかの作曲ソフトで続きを作れます</small>
-        </div>
-        <div id="minna-box" hidden>
-          <b>みんなの曲</b><button id="post-open">投稿する</button
-          ><a class="button" id="minna-listen" target="_blank" rel="noopener"
-            >みんなの曲を聞く</a
-          >
-        </div>
-        <div id="count-setting">
-          <label
-            ><input
-              id="count-use"
-              type="checkbox"
-              checked
-            />使われ方を数える</label
-          >
-          <small
-            >どのくらい使われているかを知るため、開いた回数・使った機能・使った時間の合計だけを数えます。曲や名前は送りません。</small
-          >
         </div>
         <small class="about" id="version"></small>
         <p id="other-window" role="status" hidden>
@@ -489,6 +484,8 @@
           <small
             ><a id="post-rules" target="_blank" rel="noopener"
               >決まりと、預かる物</a
+            ><a id="minna-listen" target="_blank" rel="noopener"
+              >みんなの曲を聞く</a
             ></small
           >
         </div>
