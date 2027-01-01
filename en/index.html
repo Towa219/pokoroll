@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Pokoroll</title>
+    <meta name="theme-color" content="#ffd53d" />
+    <meta
+      name="description"
+      content="Make your first song for free. Just place notes where the grid lights up. Works in your browser on a computer, tablet or phone."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pokoroll" />
+    <meta
+      property="og:title"
+      content="Pokoroll – Make music on a light-up grid"
+    />
+    <meta
+      property="og:description"
+      content="Make your first song for free. Just place notes where the grid lights up. Works in your browser on a computer, tablet or phone."
+    />
+    <meta property="og:url" content="https://towa219.github.io/pokoroll/en/" />
+    <meta
+      property="og:image"
+      content="https://towa219.github.io/pokoroll/ogp-en.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Pokoroll highlighting notes that fit the chord"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../icon-192.png" />
+    <link rel="manifest" href="../manifest-en.webmanifest" />
+    <link rel="apple-touch-icon" href="../icon-180.png" />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://towa219.github.io/pokoroll/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://towa219.github.io/pokoroll/en/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://towa219.github.io/pokoroll/"
+    />
+    <style>
+      @media (scripting: enabled) {
+        html:not(.ready) body {
+          animation: loading 3s step-end;
+        }
+        @keyframes loading {
+          from {
+            visibility: hidden;
+          }
+          to {
+            visibility: visible;
+          }
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="../assets/index-C3hD4I0j.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="../assets/index-BHH6PBOb.css">
+  </head>
+  <body data-build="1.2.2 2027/01/01 16:14">
+    <header>
+      <h1>ポコロール</h1>
+      <strong id="title"></strong> <button id="play">鳴らす</button>
+      <div id="tempo">
+        <label for="bpm">テンポ</label>
+        <button id="bpm-down" aria-label="テンポを1下げる">−</button>
+        <input id="bpm" type="range" min="60" max="200" />
+        <button id="bpm-up" aria-label="テンポを1上げる">＋</button>
+        <output id="speed" for="bpm"></output>
+      </div>
+      <label
+        ><select aria-label="曲の感じ" id="mode">
+          <option value="major">明るい(長調)</option>
+          <option value="minor">切ない(短調)</option>
+        </select></label
+      >
+      <button id="undo">戻す</button><button id="redo">やり直す</button>
+      <div class="right">
+        <button id="new" aria-haspopup="dialog">新しい曲</button
+        ><button id="demo">見本の曲</button>
+      </div>
+      <button id="files" aria-haspopup="dialog">保存</button>
+      <button id="settings" aria-haspopup="dialog">設定</button>
+      <button
+        id="voice-open"
+        aria-haspopup="dialog"
+        aria-label="ご意見(バグ報告・ご要望)"
+        title="バグ報告・ご要望を書く"
+        hidden
+      >
+        <svg viewBox="0 0 24 18" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="15" rx="3" />
+          <path d="m3 4 9 7 9-7" /></svg
+        ><span>ご意見</span>
+      </button>
+    </header>
+    <nav>
+      <label
+        >拍子
+        <select id="beats">
+          <option value="4">4拍子</option>
+          <option value="3">3拍子(ワルツ)</option>
+          <option value="6">8分の6拍子</option>
+        </select>
+      </label>
+      <label
+        >曲の長さ
+        <select id="bars">
+          <option value="4">4小節</option>
+          <option value="8">8小節</option>
+          <option value="16">16小節</option>
+          <option value="32">32小節</option>
+          <option value="64">64小節</option>
+        </select></label
+      >
+      <label
+        >音の細かさ
+        <select id="grid">
+          <option value="96">4分</option>
+          <option selected value="48">8分</option>
+          <option value="24">16分</option>
+        </select></label
+      >
+      <label><input type="checkbox" id="guide" checked />音階ガイド</label>
+      <label><input type="checkbox" id="chord-guide" />コードガイド</label>
+      <button id="chord-build" aria-haspopup="dialog">進行を選ぶ</button>
+      <div class="backing">
+        <button id="accompany">伴奏を置く</button
+        ><button id="accompany-off" hidden>伴奏を外す</button
+        ><small>ベースとストリングスを置き換え</small>
+      </div>
+      <button id="copy-bars">小節をコピー</button
+      ><button id="arrange-open" aria-haspopup="dialog">並びを変える</button>
+      <button id="clear">この楽器の音を全部消す</button>
+    </nav>
+    <main>
+      <aside id="tracks"></aside>
+      <div id="tools">
+        <button id="lyric-open" hidden>歌詞</button>
+        <button id="drum-patterns" hidden aria-haspopup="dialog">
+          お手本のリズム
+        </button>
+        <button id="octave-up">高い音へ</button
+        ><button id="octave-down">低い音へ</button>
+      </div>
+      <div id="editor">
+        <div id="lyric-bar" hidden>
+          <input
+            id="lyric-input"
+            aria-label="歌詞"
+            placeholder="ひらがなで歌詞を書く"
+            autocomplete="off"
+          />
+          <button id="lyric-put">入れる</button>
+          <div>
+            <button id="lyric-sing">歌わせる</button>
+            <button id="lyric-clear">歌詞を全部消す</button>
+            <button id="lyric-close">終わる</button>
+          </div>
+          <span>音符を押して選びます。続けて書くと、次の音符にも入ります</span>
+        </div>
+        <div id="overview" aria-label="曲全体" hidden>
+          <canvas></canvas><i></i>
+        </div>
+        <section id="roll">
+          <div id="sheet">
+            <div id="corner">小節</div>
+            <div id="numbers">
+              <div id="ruler"></div>
+              <div id="chords" hidden></div>
+            </div>
+            <div id="keys"></div>
+            <div
+              id="lanes"
+              tabindex="0"
+              role="application"
+              aria-label="ピアノロール"
+            >
+              <div id="lights"></div>
+              <div id="notes"></div>
+              <div id="cursor"></div>
+              <div id="head" hidden></div>
+            </div>
+          </div>
+        </section>
+        <div id="guide-card" role="status" aria-atomic="true" hidden>
+          <div>
+            <div id="guide-dots"></div>
+            <span id="guide-text"></span>
+          </div>
+          <div id="guide-actions" hidden>
+            <button id="guide-new">新しい曲</button
+            ><button id="guide-continue">続ける</button>
+          </div>
+          <button id="guide-close">閉じる</button>
+        </div>
+      </div>
+    </main>
+    <dialog id="drum-panel" aria-label="お手本のリズム">
+      <div>
+        <div class="panel-top">
+          <b>お手本のリズム</b><button id="drum-close">閉じる</button>
+        </div>
+        <div class="interval">
+          <label
+            >範囲<input
+              id="drum-from"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              required /></label
+          >〜<label
+            ><input
+              aria-label="最後の小節"
+              id="drum-to"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              required
+            />小節</label
+          >
+        </div>
+        <label
+          ><input
+            id="drum-fill"
+            type="checkbox"
+            checked
+          />4小節ごとに変化をつける</label
+        >
+        <small>範囲内のドラムだけを置き換えます。</small>
+      </div>
+    </dialog>
+    <dialog id="arrange-panel" aria-label="並びを変える">
+      <div>
+        <div class="panel-top">
+          <b>並びを変える</b><button id="arrange-close">閉じる</button>
+        </div>
+        <small>場面の名前は8字まで。曲全体で64小節までです。</small>
+        <div id="blocks"></div>
+      </div>
+    </dialog>
+    <dialog id="build-panel" aria-label="進行を選ぶ">
+      <div>
+        <div class="panel-top">
+          <b>進行を選ぶ</b><button id="build-close">閉じる</button>
+        </div>
+        <h3>1曲の組み立て</h3>
+        <small
+          >コードと場面の名前を入れます。曲が短い時は、長さも広げます。置いた伴奏は新しいコードに合い、メロディ・ドラム・テンポは替わりません。</small
+        >
+        <div id="forms"></div>
+        <h3>小節の範囲を決めて入れる</h3>
+        <div class="interval">
+          <label
+            >範囲<input
+              type="number"
+              inputmode="numeric"
+              min="1"
+              required
+              id="build-from" /></label
+          >〜<label
+            ><input
+              aria-label="最後の小節"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              required
+              id="build-to"
+            />小節</label
+          >
+        </div>
+        <button id="build-auto">空いている小節をおまかせ</button>
+        <small>空きがないときは、範囲内のコードをすべて選び直します。</small>
+        <div id="patterns"></div>
+      </div>
+    </dialog>
+    <dialog id="chord-panel" aria-label="コードを選ぶ">
+      <div>
+        <div class="panel-top"><b></b><button>閉じる</button></div>
+        <small>コードを押すと決まります。「聞く」で試し聞きできます。</small>
+        <h3>次のコード案</h3>
+        <div id="suggestions"></div>
+        <h3>コード一覧</h3>
+        <div id="choices"></div>
+      </div>
+    </dialog>
+    <dialog id="copy-panel" aria-label="小節をコピー">
+      <div>
+        <div class="panel-top">
+          <b>小節をコピー</b><button id="copy-close">閉じる</button>
+        </div>
+        <button id="copy-double">今ある分を後ろにもう1回</button>
+        <form>
+          <label
+            >元の範囲<input
+              type="number"
+              required
+              min="1"
+              id="copy-from"
+            />〜<input
+              aria-label="最後の小節"
+              type="number"
+              required
+              min="1"
+              id="copy-to"
+            />小節</label
+          >
+          <label
+            >貼る先<input
+              type="number"
+              required
+              min="1"
+              max="65"
+              id="copy-dest"
+            />小節から</label
+          >
+          <label
+            >繰り返し<input
+              type="number"
+              required
+              min="1"
+              max="64"
+              id="copy-times"
+            />回</label
+          >
+          <label><input type="checkbox" id="copy-only" />この楽器だけ</label>
+          <small>貼る先の音は置き換わります</small
+          ><button id="copy-run">コピーする</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="sheet-panel" aria-label="設定">
+      <div>
+        <div class="panel-top">
+          <b>設定</b><button id="lang-switch"></button
+          ><button id="settings-close">閉じる</button>
+        </div>
+        <section id="settings-help"><h3>ヘルプ</h3></section>
+        <section id="settings-song"><h3>曲</h3></section>
+        <section id="settings-chords"><h3>コードと伴奏</h3></section>
+        <section id="settings-edit"><h3>編集</h3></section>
+        <section id="settings-view"><h3>見え方</h3></section>
+        <small class="about"></small>
+      </div>
+    </dialog>
+    <dialog id="start-panel" aria-label="どんな曲を作る？">
+      <div>
+        <div class="panel-top">
+          <b>どんな曲を作る？</b><button id="start-close">閉じる</button>
+        </div>
+        <button id="start-blank">まっさらから始める(4拍子)</button>
+        <button id="start-blank3">まっさらから始める(3拍子)</button>
+        <button id="start-blank6">まっさらから始める(8分の6拍子)</button>
+      </div>
+    </dialog>
+    <dialog id="file-panel" aria-label="曲の保存">
+      <div>
+        <div class="panel-top">
+          <b>曲の保存</b><button id="file-close" autofocus>閉じる</button>
+        </div>
+        <label>曲名<input id="title-input" type="text" /></label>
+        <button id="save-file">ファイルに保存</button>
+        <button id="open-file">ファイルを開く</button>
+        <input hidden id="open-input" type="file" />
+        <button id="shelf-open" aria-haspopup="dialog">曲の一覧</button>
+        <p>
+          曲は自動で、このブラウザーの中に残ります。ブラウザーのデータを消したり、iPhone・iPad
+          でしばらく開かなかったりすると消えることがあります。大事な曲はファイルに保存してください。
+        </p>
+        <label
+          >音声の長さ<select id="wav-repeat">
+            <option value="1">1回分</option>
+            <option value="2">2回分</option>
+          </select></label
+        >
+        <button id="make-wav">音声を作る</button>
+        <div id="wav-result" hidden>
+          <audio controls id="wav-audio"></audio><a id="wav-link">WAV を保存</a>
+          <button id="wav-share" hidden>音声を送る</button>
+        </div>
+        <div class="midi-export">
+          <button id="midi-save">MIDI を保存</button>
+          <small>ほかの作曲ソフトで続きを作れます</small>
+        </div>
+        <div id="count-setting">
+          <label
+            ><input
+              id="count-use"
+              type="checkbox"
+              checked
+            />使われ方を数える</label
+          >
+          <small
+            >どのくらい使われているかを知るため、開いた回数・使った機能・使った時間の合計だけを数えます。曲や名前は送りません。</small
+          >
+        </div>
+        <small class="about" id="version"></small>
+        <p id="other-window" role="status" hidden>
+          ほかの画面でもポコロールを開いています。後から保存した曲が残り、もう一方は「曲の一覧」に入ります
+        </p>
+      </div>
+    </dialog>
+    <dialog id="voice-panel" aria-label="バグ報告・ご要望">
+      <div>
+        <div class="panel-top">
+          <b>バグ報告・ご要望</b><button id="voice-close">閉じる</button>
+        </div>
+        <div id="voice-kinds" role="radiogroup" aria-label="種類"></div>
+        <textarea
+          id="voice-text"
+          rows="6"
+          aria-label="内容"
+          placeholder="例: 〇〇を押したら音が止まりました / 〇〇ができるとうれしいです"
+        ></textarea>
+        <div class="voice-end">
+          <span id="voice-left"></span><button id="voice-send">送る</button>
+        </div>
+        <small
+          >作者の「とわ」が読みます。ほかの人の目に入ることもあります。お返事はできません。名前や連絡先は書かないでください。曲は送りません。<br /><span
+            id="voice-with"
+          ></span
+        ></small>
+      </div>
+    </dialog>
+    <dialog id="shelf-panel" aria-label="曲の一覧">
+      <div>
+        <div class="panel-top">
+          <b>曲の一覧</b><button id="shelf-close" autofocus>閉じる</button>
+        </div>
+        <p id="shelf-empty">
+          しまった曲はまだありません。新しい曲を始めると、今の曲がここに入ります
+        </p>
+        <div id="shelf-list"></div>
+      </div>
+    </dialog>
+    <div id="messages">
+      <span id="save-state" role="status">自動で保存します</span
+      ><span id="notice" role="status"></span
+      ><button id="dismiss" hidden>閉じる</button>
+    </div>
+    <dialog id="first-panel" aria-labelledby="first-title">
+      <div>
+        <h2 id="first-title">最初にやってみること！</h2>
+        <p>
+          はじめての方へ。8つの短い練習で、ひととおり使えるようになります。練習のページを、となりのタブに開きますか？
+        </p>
+        <a
+          id="first-open"
+          class="button"
+          target="_blank"
+          rel="noopener"
+          autofocus
+          >練習を開く</a
+        >
+        <button id="first-close">すぐに作る</button>
+        <label
+          ><input type="checkbox" id="first-never" />次回から表示しない</label
+        >
+        <small>後から見たい時は「説明書」から開けます。</small>
+      </div>
+    </dialog>
+    <dialog id="history-panel" aria-label="更新履歴">
+      <div>
+        <div class="panel-top">
+          <b>更新履歴</b><button id="history-close">閉じる</button>
+        </div>
+        <div id="releases"></div>
+      </div>
+    </dialog>
+    <div id="welcome" hidden role="status">
+      <span></span><button id="welcome-back" hidden>作りかけの曲に戻る</button
+      ><button id="changes">変わった所を見る</button
+      ><button id="welcome-close">閉じる</button>
+    </div>
+    <aside id="update" hidden aria-live="polite">
+      <span>新しい版があります</span>
+      <button id="update-now">今すぐ新しくする</button>
+      <button id="update-later">あとで</button>
+    </aside>
+    <footer>
+      <button id="guide-open">使い方</button
+      ><a id="manual-open" class="button" target="_blank" rel="noopener"
+        >説明書</a
+      >
+      <span>
+        クリックで置く・消す ／ ドラッグで移動 ／ 右端で長さ調整 ／
+        スペースで再生・停止 ／ 小節の番号を押すと、そこから鳴る </span
+      ><span
+        >短押しで置く・消す ／ 長押しで移動・右端で長さ調整 ／
+        なぞってスクロール ／ 小節の番号を押すと、そこから鳴る</span
+      >
+      <small class="about"></small>
+    </footer>
+  </body>
+</html>
